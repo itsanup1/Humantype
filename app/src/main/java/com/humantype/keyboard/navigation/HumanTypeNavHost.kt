@@ -8,12 +8,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.humantype.keyboard.core.KeyboardStatus
 import com.humantype.keyboard.ui.about.AboutScreen
 import com.humantype.keyboard.ui.home.HomeScreen
 import com.humantype.keyboard.ui.settings.SettingsScreen
 
 @Composable
 fun HumanTypeNavHost(
+    keyboardStatus: KeyboardStatus,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
@@ -29,11 +31,13 @@ fun HumanTypeNavHost(
     ) {
         composable(Destination.Home.route) {
             HomeScreen(
+                keyboardStatus = keyboardStatus,
                 onOpenSettings = { navController.navigateTo(Destination.Settings) },
             )
         }
         composable(Destination.Settings.route) {
             SettingsScreen(
+                keyboardStatus = keyboardStatus,
                 onNavigateBack = { navController.navigateUp() },
                 onOpenAbout = { navController.navigateTo(Destination.About) },
             )

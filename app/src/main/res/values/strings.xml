@@ -7,7 +7,14 @@
     <string name="home_description">HumanType is an offline keyboard that will insert your text into other apps one character at a time, the way a person types.</string>
     <string name="home_status_title">Keyboard status</string>
     <string name="home_status_value">Not enabled yet</string>
-    <string name="home_status_detail">The HumanType keyboard is not part of this version yet.</string>
+    <string name="home_status_enabled_not_selected">Enabled, not selected</string>
+    <string name="home_status_active">Active</string>
+    <string name="home_status_detail_not_enabled">Turn HumanType on in Android settings to use it as a keyboard.</string>
+    <string name="home_status_detail_enabled">HumanType is enabled. Select it as your current keyboard to start using it.</string>
+    <string name="home_status_detail_active">HumanType is your current keyboard. Tap any text field to use it.</string>
+    <string name="home_action_enable">Enable HumanType</string>
+    <string name="home_action_select">Select HumanType</string>
+    <string name="home_action_switch">Switch keyboard</string>
     <string name="home_preview_title">Keyboard preview</string>
     <string name="home_preview_caption">Placeholder only. These keys are not interactive.</string>
     <string name="home_preview_description">Placeholder keyboard preview. Not interactive.</string>
@@ -16,7 +23,7 @@
     <string name="home_editor_placeholder">Paste or write text here…</string>
     <string name="home_editor_hint">This text is not saved or sent anywhere yet.</string>
     <string name="home_start_typing">Start Typing</string>
-    <string name="home_start_typing_hint">Unavailable until the keyboard is implemented.</string>
+    <string name="home_start_typing_hint">Automatic typing arrives in a later stage.</string>
     <string name="home_settings_title">Settings</string>
     <string name="home_settings_summary">Appearance, privacy and app information</string>
 
@@ -24,7 +31,8 @@
     <string name="settings_title">Settings</string>
     <string name="settings_section_keyboard">Keyboard</string>
     <string name="settings_enable_keyboard_title">Enable HumanType keyboard</string>
-    <string name="settings_enable_keyboard_summary">Not available yet</string>
+    <string name="settings_choose_keyboard_title">Choose current keyboard</string>
+    <string name="settings_choose_keyboard_summary">Open Android\'s keyboard picker</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_theme_title">Theme</string>
     <string name="settings_theme_summary">Follows your device\'s light or dark setting</string>
@@ -45,7 +53,17 @@
     <string name="about_device_label">This device</string>
     <string name="about_api_value">API level %1$d</string>
     <string name="about_device_value">Android %1$s (API level %2$d)</string>
-    <string name="about_stage_title">Stage 1 foundation build</string>
-    <string name="about_stage_body">This build contains the app shell only: navigation, theming and placeholder screens. The keyboard itself has not been implemented yet.</string>
+    <string name="about_stage_title">Stage 2 keyboard build</string>
+    <string name="about_stage_body">HumanType now works as an ordinary keyboard. Automatic typing has not been implemented yet.</string>
     <string name="about_privacy_body">HumanType works fully offline. It requests no permissions and includes no advertising or analytics.</string>
+
+    <!-- Keyboard (IME) -->
+    <string name="ime_subtype_english">English (HumanType)</string>
+    <string name="ime_key_shift">Shift</string>
+    <string name="ime_key_backspace">Backspace</string>
+    <string name="ime_key_enter">Enter</string>
+    <string name="ime_key_space">Space</string>
+    <string name="ime_key_symbols">Numbers and symbols</string>
+    <string name="ime_key_letters">Letters</string>
+    <string name="ime_key_switch_keyboard">Switch keyboard</string>
 </resources>

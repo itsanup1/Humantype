@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Intentionally no <uses-permission> entries: HumanType is offline-first
-         and Stage 1 needs no permissions. -->
+    <!-- Intentionally no <uses-permission> entries: HumanType is offline-first.
+         (The BIND_INPUT_METHOD permission below is required *of the system* to bind
+         to the keyboard service; it is not a permission the app requests.) -->
 
     <application
         android:allowBackup="false"
@@ -21,6 +22,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The keyboard (Input Method Editor). Appears under Settings > Keyboards. -->
+        <service
+            android:name=".ime.HumanTypeInputMethodService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
 
     </application>
 

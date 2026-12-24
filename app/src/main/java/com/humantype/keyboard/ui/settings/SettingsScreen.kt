@@ -20,13 +20,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.humantype.keyboard.R
 import com.humantype.keyboard.core.AppInfo
+import com.humantype.keyboard.core.KeyboardSetup
+import com.humantype.keyboard.core.KeyboardStatus
 import com.humantype.keyboard.ui.components.HumanTypeCard
 import com.humantype.keyboard.ui.components.HumanTypeTopBar
 import com.humantype.keyboard.ui.components.SectionHeader
 import com.humantype.keyboard.ui.components.SettingsItem
+import com.humantype.keyboard.ui.components.label
 
 @Composable
 fun SettingsScreen(
+    keyboardStatus: KeyboardStatus,
     onNavigateBack: () -> Unit,
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
@@ -54,11 +58,15 @@ fun SettingsScreen(
         ) {
             SectionHeader(text = stringResource(R.string.settings_section_keyboard))
             HumanTypeCard {
-                // Disabled: there is no keyboard to enable yet.
                 SettingsItem(
                     title = stringResource(R.string.settings_enable_keyboard_title),
-                    summary = stringResource(R.string.settings_enable_keyboard_summary),
-                    enabled = false,
+                    summary = keyboardStatus.label(),
+                    onClick = { KeyboardSetup.openInputMethodSettings(context) },
+                )
+                SettingsItem(
+                    title = stringResource(R.string.settings_choose_keyboard_title),
+                    summary = stringResource(R.string.settings_choose_keyboard_summary),
+                    onClick = { KeyboardSetup.showInputMethodPicker(context) },
                 )
             }
 

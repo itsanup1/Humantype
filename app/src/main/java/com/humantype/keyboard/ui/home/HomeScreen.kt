@@ -33,18 +33,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.humantype.keyboard.R
+import com.humantype.keyboard.core.KeyboardSetup
+import com.humantype.keyboard.core.KeyboardStatus
 import com.humantype.keyboard.ui.components.HumanTypeCard
 import com.humantype.keyboard.ui.components.SettingsItem
 
 @Composable
 fun HomeScreen(
+    keyboardStatus: KeyboardStatus,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+
     // Held only in memory (and across rotation). Nothing is persisted in Stage 1.
     var text by rememberSaveable { mutableStateOf("") }
 
@@ -70,7 +76,11 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            KeyboardStatusCard()
+            KeyboardStatusCard(
+                status = keyboardStatus,
+                onEnable = { KeyboardSetup.openInputMethodSettings(context) },
+                onSelect = { KeyboardSetup.showInputMethodPicker(context) },
+            )
 
             KeyboardPreview()
 
