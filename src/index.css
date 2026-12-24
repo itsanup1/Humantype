@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * Calm blue/teal Material 3 palette mirrored directly from Color.kt.
+ * Follows the device's light/dark setting automatically (prefers-color-scheme).
+ */
+:root {
+  --md-primary: #2f5fa8;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d8e3ff;
+  --md-on-primary-container: #001b3f;
+  --md-secondary: #565f71;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #dae2f9;
+  --md-on-secondary-container: #131c2b;
+  --md-tertiary: #006a62;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #9ef2e6;
+  --md-on-tertiary-container: #00201d;
+  --md-background: #f9f9ff;
+  --md-on-background: #191c20;
+  --md-surface: #f9f9ff;
+  --md-on-surface: #191c20;
+  --md-surface-variant: #e0e2ec;
+  --md-on-surface-variant: #44474f;
+  --md-outline: #74777f;
+  --md-outline-variant: #c4c6d0;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f3f3fa;
+  --md-surface-container: #ededf4;
+  --md-surface-container-high: #e7e8ee;
+  --md-surface-container-highest: #e2e2e9;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary: #aac7ff;
+    --md-on-primary: #002f65;
+    --md-primary-container: #0e4586;
+    --md-on-primary-container: #d8e3ff;
+    --md-secondary: #bec6dc;
+    --md-on-secondary: #283141;
+    --md-secondary-container: #3e4759;
+    --md-on-secondary-container: #dae2f9;
+    --md-tertiary: #82d5ca;
+    --md-on-tertiary: #003732;
+    --md-tertiary-container: #005049;
+    --md-on-tertiary-container: #9ef2e6;
+    --md-background: #111318;
+    --md-on-background: #e2e2e9;
+    --md-surface: #111318;
+    --md-on-surface: #e2e2e9;
+    --md-surface-variant: #44474f;
+    --md-on-surface-variant: #c4c6d0;
+    --md-outline: #8e9099;
+    --md-outline-variant: #44474f;
+    --md-surface-container-lowest: #0c0e13;
+    --md-surface-container-low: #191c20;
+    --md-surface-container: #1d2024;
+    --md-surface-container-high: #282a2f;
+    --md-surface-container-highest: #33353a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-on-tertiary: var(--md-on-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-background: var(--md-background);
+  --color-on-background: var(--md-on-background);
+  --color-surface: var(--md-surface);
+  --color-on-surface: var(--md-on-surface);
+  --color-surface-variant: var(--md-surface-variant);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--md-background);
+    color: var(--md-on-background);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+  }
+}

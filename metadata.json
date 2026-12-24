@@ -1,0 +1,5 @@
+{
+  "name": "HumanType",
+  "description": "HumanType is an offline keyboard companion app foundation build with Home, Settings, and About screens.",
+  "requestFramePermissions": []
+}
